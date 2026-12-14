@@ -1,0 +1,15 @@
+{
+  "generator": "built-in image_gen",
+  "assets": [
+    {
+      "key": "rewind",
+      "prompt": "Use case: ads-marketing. Single full-bleed photorealistic cinematic frame for AEON premium subjective-time experience TIME REWIND. A reconstructed personal memory of a childhood summer garden, NOT a physical time machine. Eye-level view from shadow into a sunlit old orchard, an empty weathered wooden swing hanging from an ancient tree at left, a refined small pale-stone family house partly visible in far background right, long quiet grass, soft evening light catching dust in the air. Intensely tactile bark, leaves and wood, delicate warm film-like color with deep forest-green shadows and muted champagne highlights, slightly dreamlike edge softness but extreme photographic realism. A few nearly invisible transparent spatial refractions at image edge hint at memory reconstruction. No people, no sphere, no portal, no geometric frame, no screens, no writing, logos, watermarks, clock, neon, sci-fi beams or particles everywhere. Luxury cinematic still, calm intimate restrained emotion. Landscape 16:9, highest available resolution.",
+      "path": "C:\\Users\\Олечка\\.codex\\generated_images\\01a27560-7397-76a2-be08-553eaab68acb\\exec-5f06d75f-b407-4020-acd9-148ba8ca3fbe.png"
+    },
+    {
+      "key": "forward",
+      "prompt": "Use case: ads-marketing. Single full-bleed photorealistic cinematic frame for AEON premium subjective-time experience TIME FORWARD, a simulated possible future circa 2050. A breathtaking yet restrained view across a Mediterranean coastal landscape with a low sculptural biomorphic pearl-ceramic private residence in foreground, fine intelligent glass, mature olive trees and native gardens. Distant hillside quietly terraced with organic architecture integrated into forest, no crowded skyscrapers. Ocean to the left, faint silver dawn over water, exquisite natural materials, believable architectural details, soft warm ivory reflected light, calm cool forest-green shadows, atmospheric depth. Cinematic architectural photography of a possible future, no spaceship, no floating buildings, no device visible, no figure-eight shape, no portal, no people, no neon, writing, logos, watermarks, clocks or generic cyberpunk. Highest photographic realism. Landscape 16:9, highest available resolution.",
+      "path": "C:\\Users\\Олечка\\.codex\\generated_images\\01a27560-7397-76a2-be08-553eaab68acb\\exec-2349fdca-6be7-477b-b2c4-61d91982cdf5.png"
+    }
+  ]
+}

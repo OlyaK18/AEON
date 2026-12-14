@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141513">
+  <title>AEON SPHERE — Time Experience Technology</title>
+  <meta name="description" content="Время — последняя форма роскоши. Откройте AEON SPHERE: фантастическую концепцию персонального пространства субъективного времени.">
+  <link rel="preload" as="image" href="assets/sphere-closed.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#vision">К содержанию</a>
+  <header class="header">
+    <a class="wordmark" href="#" aria-label="AEON — начало">AEON</a>
+    <nav aria-label="Основная навигация"><a href="#vision">Философия</a><a href="#sphere">SPHERE</a><a href="#experiences">Опыт</a></nav>
+    <button class="header-cta" data-enter>Войти в момент</button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/sphere-closed.png" alt="Закрытая сфера AEON из жемчужного титана со стеклянным поясом" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-copy"><p class="eyebrow">AEON SPHERE · TIME EXPERIENCE TECHNOLOGY</p><h1 id="hero-title">Время —<br>ваша вселенная.</h1><p class="hero-description">Не просто больше лет.<br>Больше жизни в каждом мгновении.</p><button class="button light" data-enter>Исследовать момент <span class="tiny-orbit" aria-hidden="true"></span></button></div>
+      <div class="hero-bottom"><span>Don't just live longer.<br>Live more within every moment.</span><a href="#vision" class="scroll-link">Продолжить знакомство <span class="scroll-line" aria-hidden="true"></span></a><span class="hero-note">A PERSONAL UNIVERSE<br>BEYOND THE ORDINARY</span></div>
+    </section>
+    <section class="philosophy section" id="vision">
+      <div class="section-label reveal">THE LAST LUXURY</div>
+      <div class="philosophy-main"><h2 class="reveal">Всё можно обрести.<br><em>Кроме ещё одного<br>мгновения.</em></h2><div class="philosophy-copy reveal"><p>Мы измеряем жизнь годами.<br>Но помним её мгновениями.</p><p>AEON предлагает представить другую роскошь: возможность прожить знакомый момент глубже, открыть внутренний мир шире и изменить само ощущение времени.</p><p class="statement">Время — последняя форма роскоши.</p></div></div>
+      <div class="philosophy-foot"><span>ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</span><span>НЕЙРОИНТЕРФЕЙСЫ</span><span>МУЛЬТИСЕНСОРНОЕ ПОГРУЖЕНИЕ</span></div>
+    </section>
+    <section class="architecture section" id="sphere">
+      <div class="architecture-heading reveal"><div><p class="eyebrow">THE OBJECT</p><h2>Одна сфера.<br><em>Бесконечность внутри.</em></h2></div><p>Снаружи — тихое присутствие.<br>Внутри — ваш личный горизонт.</p></div>
+      <div class="product-view reveal"><img id="product-image" src="assets/sphere-closed.png" alt="Закрытая форма AEON SPHERE" loading="lazy" width="1672" height="941"><div class="view-switch" role="group" aria-label="Состояние сферы"><button aria-pressed="true" data-view="closed">Закрытая форма</button><button aria-pressed="false" data-view="open">Открытый вход</button></div><span class="product-caption" id="product-caption">ЖЕМЧУЖНЫЙ ТИТАН · ОПТИЧЕСКИЙ ГОРИЗОНТ</span></div>
+      <div class="architecture-notes"><p>Идеальная геометрия становится персональной архитектурой. Изгиб входа продолжает поверхность сферы; стеклянный пояс очерчивает её горизонт.</p><p>Свет мягко проявляется на границе материалов. Технология ощущается в пространстве — прежде, чем становится видимой.</p></div>
+    </section>
+    <section class="experiences section" id="experiences">
+      <div class="experiences-heading reveal"><p class="eyebrow">THE EXPERIENCE</p><h2>У каждого мгновения<br><em>есть другая глубина.</em></h2><p>Пять фантастических способов<br>почувствовать течение времени.</p></div>
+      <div class="mode-layout">
+        <div class="mode-list" role="tablist" aria-label="Режимы субъективного времени" aria-orientation="vertical">
+          <button role="tab" aria-selected="true" aria-controls="mode-panel" id="tab-still" data-mode="still" tabindex="0"><span>STILL TIME</span><small>Побыть в бесконечном сейчас</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-expansion" data-mode="expansion" tabindex="-1"><span>TIME EXPANSION</span><small>Раздвинуть границы мгновения</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-compression" data-mode="compression" tabindex="-1"><span>TIME COMPRESSION</span><small>Почувствовать целое в одном</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-rewind" data-mode="rewind" tabindex="-1"><span>TIME REWIND</span><small>Прикоснуться к воспоминанию</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-forward" data-mode="forward" tabindex="-1"><span>TIME FORWARD</span><small>Увидеть возможное</small></button>
+        </div>
+        <div class="mode-panel" id="mode-panel" role="tabpanel" aria-labelledby="tab-still" tabindex="0"><div class="mode-image-wrap"><img id="mode-image" src="assets/still.png" alt="Неподвижная волна на панорамной поверхности внутри сферы" loading="lazy"><div class="mode-image-shade"></div><span class="mode-indicator" id="mode-indicator">STILL TIME</span><button class="image-enter" data-enter aria-label="Открыть иммерсивный просмотр режима">Погрузиться <span class="tiny-orbit" aria-hidden="true"></span></button></div><div class="mode-description" aria-live="polite"><h3 id="mode-title">Мир замирает. Вы — присутствуете.</h3><p id="mode-copy">Волна остаётся на пике, свет — на границе движения. Внимание раскрывает детали одного момента, создавая ощущение неподвижного времени.</p></div></div>
+      </div>
+      <p class="experience-note">Художественные интерпретации субъективного опыта. Режимы не предполагают изменения физического времени.</p>
+    </section>
+    <section class="sanctuary"><img src="assets/interior.png" alt="Тёмное внутреннее пространство SPHERE со встроенным боковым сиденьем и мягким световым горизонтом" loading="lazy"><div class="sanctuary-shade"></div><div class="sanctuary-copy reveal"><p class="eyebrow">YOUR INNER WORLD</p><h2>Оставьте внешний мир<br><em>за горизонтом.</em></h2><p>Обволакивающая панорама. Мягкая опора.<br>Свет, который становится частью тишины.</p></div><div class="material-labels"><span>PEARL TITANIUM</span><span>INTELLIGENT GLASS</span><span>TRANSLUCENT CERAMIC</span></div></section>
+    <section class="residence section"><div class="residence-text reveal"><p class="eyebrow">A PLACE IN YOUR WORLD</p><h2>Необходимое<br><em>пространство<br>для себя.</em></h2><p>Объект, который не заполняет дом.<br>Он придаёт ему новое измерение.</p><p class="residence-detail">Частная резиденция. Личная галерея.<br>Место, где можно принадлежать себе.</p></div><img class="reveal" src="assets/residence.png" alt="AEON SPHERE в частной приморской резиденции со светлым камнем и панорамным остеклением" loading="lazy" width="1672" height="941"></section>
+    <section class="invitation section"><div class="invitation-orbit" aria-hidden="true"></div><p class="eyebrow reveal">THE MOMENT IS YOURS</p><h2 class="reveal">А если внутри мгновения<br><em>помещается целая жизнь?</em></h2><button class="button light reveal" data-enter>Открыть личный мир <span class="tiny-orbit" aria-hidden="true"></span></button><p class="invitation-note">Почувствуйте визуальную атмосферу AEON.</p></section>
+  </main>
+  <footer class="footer"><div class="footer-top"><a class="wordmark" href="#">AEON</a><p>TIME EXPERIENCE TECHNOLOGY<br>Don't just live longer. Live more within every moment.</p><a href="#vision">Философия AEON</a></div><div class="footer-bottom"><span>AEON · КОНЦЕПЦИЯ 2035–2050</span><p>Футуристический дизайн-проект. ИИ, нейроинтерфейсы и управление субъективным восприятием времени представлены как экспериментальная концепция. Возможность управлять физическим временем не заявляется. Изображения созданы с помощью ИИ.</p></div></footer>
+  <dialog id="immersion" aria-labelledby="immersion-title"><div class="immersion-inner"><img id="immersive-image" src="assets/still.png" alt=""><div class="immersion-shade"></div><div class="immersion-top"><span class="wordmark">AEON</span><button id="close-immersion" class="close-button">Закрыть <span aria-hidden="true">×</span></button></div><div class="immersion-center"><p class="eyebrow" id="immersion-mode">STILL TIME</p><h2 id="immersion-title">Останьтесь<br><em>в этом мгновении.</em></h2><p id="immersion-description">Ничего не нужно успевать.</p></div><div class="immersion-controls"><div class="immersion-modes" role="group" aria-label="Выбрать атмосферу"><button data-immersive-mode="still" aria-pressed="true">Still</button><button data-immersive-mode="expansion" aria-pressed="false">Expansion</button><button data-immersive-mode="compression" aria-pressed="false">Compression</button><button data-immersive-mode="rewind" aria-pressed="false">Rewind</button><button data-immersive-mode="forward" aria-pressed="false">Forward</button></div><div class="depth-control"><label for="depth">Глубина атмосферы</label><input id="depth" type="range" min="0" max="100" value="50"><output for="depth" id="depth-value">50%</output></div><p>Визуальная интерпретация. Не нейросимуляция.</p></div></div></dialog>
+</body>
+</html>
