@@ -53,11 +53,12 @@ function finishEntrance() {
 
 async function playEntrance() {
   const run = ++entranceRun;
-  const heroImage = $('hero-image');
   const closed = $('entrance-closed');
   const open = $('entrance-open');
   const interior = $('entrance-interior');
-  closed.src = heroImage.currentSrc || heroImage.src;
+  closed.src = window.matchMedia('(max-width: 700px)').matches
+    ? 'assets/sphere-closed-mobile.webp'
+    : 'assets/sphere-closed-hero.webp';
   open.src = 'assets/sphere-entrance-open.webp';
   interior.src = 'assets/sphere-entrance-interior.webp';
   immersionContent.inert = true;
