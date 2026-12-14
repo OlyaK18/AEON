@@ -5,38 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141513">
   <title>AEON SPHERE — Time Experience Technology</title>
-  <meta name="description" content="Время — последняя форма роскоши. Откройте AEON SPHERE: фантастическую концепцию персонального пространства субъективного времени.">
-  <link rel="preload" as="image" href="assets/sphere-closed-hero.webp" media="(min-width: 701px)">
-  <link rel="preload" as="image" href="assets/sphere-closed-mobile.webp" media="(max-width: 700px)">
+  <meta name="description" content="AEON SPHERE — концепция иммерсивной капсулы для одного человека. Зайдите внутрь, сядьте и выберите один из пяти сценариев для панорамы вокруг вас.">
+  <link rel="preload" as="image" href="assets/sphere-entrance-open.webp" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="assets/sphere-open-mobile.webp" media="(max-width: 700px)">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#vision">К содержанию</a>
+  <a class="skip" href="#how-it-works">К содержанию</a>
   <header class="header">
     <a class="wordmark" href="#" aria-label="AEON — начало">AEON</a>
-    <nav aria-label="Основная навигация"><a href="#vision">Философия</a><a href="#sphere">SPHERE</a><a href="#experiences">Опыт</a></nav>
+    <nav aria-label="Основная навигация"><a href="#how-it-works">Капсула</a><a href="#sphere">Устройство</a><a href="#experiences">Сценарии</a></nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-frame">
         <picture>
-          <source media="(max-width: 700px)" srcset="assets/sphere-closed-mobile.webp" width="880" height="820">
-          <img class="hero-image" id="hero-image" src="assets/sphere-closed-hero.webp" alt="Закрытая сфера AEON из жемчужного титана со стеклянным поясом" width="1672" height="941" fetchpriority="high">
+          <source media="(max-width: 700px)" srcset="assets/sphere-open-mobile.webp" width="880" height="820">
+          <img class="hero-image" id="hero-image" src="assets/sphere-entrance-open.webp" alt="Человек у открытого входа в сферическую капсулу AEON" width="1440" height="810" fetchpriority="high">
         </picture>
         <div class="hero-shade" aria-hidden="true"></div>
       </div>
       <div class="hero-content">
         <div class="hero-copy">
-          <p class="eyebrow">AEON SPHERE · TIME EXPERIENCE TECHNOLOGY</p>
-          <h1 id="hero-title">Время —<br><em>ваша вселенная.</em></h1>
-          <p class="hero-description">Больше жизни в каждом мгновении.</p>
+          <p class="eyebrow">AEON SPHERE</p>
+          <h1 id="hero-title">Персональная <em>иммерсивная капсула</em></h1>
+          <p class="hero-description">Кабина для одного человека. Внутри можно сесть и выбрать один из пяти сценариев для панорамы вокруг вас.</p>
         </div>
         <div class="hero-actions">
-          <button type="button" class="button light hero-enter" id="enter-sphere" aria-haspopup="dialog" aria-controls="immersion">Войти в сферу <span class="tiny-orbit" aria-hidden="true"></span></button>
+          <button type="button" class="button light hero-enter" id="enter-sphere" aria-haspopup="dialog" aria-controls="immersion" aria-describedby="hero-demo-note">Войти в сферу <span class="tiny-orbit" aria-hidden="true"></span></button>
+          <p class="hero-demo-note" id="hero-demo-note">Интерактивная демонстрация концепции</p>
         </div>
       </div>
-      <a href="#vision" class="hero-scroll scroll-link">Продолжить знакомство <span class="scroll-line" aria-hidden="true"></span></a>
+      <a href="#how-it-works" class="hero-scroll scroll-link">Как устроена капсула <span class="scroll-line" aria-hidden="true"></span></a>
+    </section>
+    <section class="capsule-use section" id="how-it-works" aria-labelledby="capsule-use-title">
+      <h2 id="capsule-use-title" class="reveal">Как устроен сеанс</h2>
+      <ol class="capsule-steps" role="list">
+        <li class="reveal">
+          <img src="assets/sphere-entrance-open.webp" alt="Открытый проход в сферическую капсулу" width="1440" height="810" loading="lazy">
+          <h3>Войти</h3>
+          <p>Открытая створка ведёт в отдельное пространство для одного человека.</p>
+        </li>
+        <li class="reveal">
+          <img src="assets/sphere-entrance-interior.webp" alt="Встроенное мягкое сиденье внутри капсулы" width="1440" height="810" loading="lazy">
+          <h3>Сесть</h3>
+          <p>Устройтесь на мягком сиденье перед панорамой, которая огибает стены капсулы.</p>
+        </li>
+        <li class="reveal">
+          <img src="assets/still-preview.webp" alt="Подсвеченная волна с неподвижными каплями воды" width="1440" height="810" loading="lazy">
+          <h3>Выбрать сценарий</h3>
+          <p>Например, в Still Time волна замирает на самом пике, а капли зависают в воздухе.</p>
+        </li>
+      </ol>
+      <a class="capsule-use-link" href="#experiences">Посмотреть все пять сценариев</a>
     </section>
     <section class="philosophy section" id="vision">
       <div class="section-label reveal">THE LAST LUXURY</div>
@@ -60,7 +82,7 @@
         <div class="mode-panel" id="mode-panel" role="tabpanel" aria-labelledby="tab-still" tabindex="0"><div class="mode-image-wrap"><img id="mode-image" src="assets/still-preview.webp" alt="Неподвижная волна на панорамной поверхности внутри сферы" loading="lazy"><div class="mode-image-shade"></div><span class="mode-indicator" id="mode-indicator">STILL TIME</span><button class="image-enter" data-enter aria-label="Открыть иммерсивный просмотр режима">Погрузиться <span class="tiny-orbit" aria-hidden="true"></span></button></div><div class="mode-description" aria-live="polite"><h3 id="mode-title">Мир замирает. Вы — присутствуете.</h3><p id="mode-copy">Волна остаётся на пике, свет — на границе движения. Внимание раскрывает детали одного момента, создавая ощущение неподвижного времени.</p></div></div>
       </div>
     </section>
-    <section class="sanctuary"><img src="assets/interior.png" alt="Тёмное внутреннее пространство SPHERE со встроенным боковым сиденьем и мягким световым горизонтом" loading="lazy"><div class="sanctuary-shade"></div><div class="sanctuary-copy reveal"><p class="eyebrow">YOUR INNER WORLD</p><h2>Оставьте внешний мир<br><em>за горизонтом.</em></h2><p>Обволакивающая панорама. Мягкая опора.<br>Свет, который становится частью тишины.</p></div><div class="material-labels"><span>PEARL TITANIUM</span><span>INTELLIGENT GLASS</span><span>TRANSLUCENT CERAMIC</span></div></section>
+    <section class="sanctuary"><img src="assets/interior.png" alt="Тёмное внутреннее пространство SPHERE со встроенным боковым сиденьем и мягким световым горизонтом" loading="lazy"><div class="sanctuary-shade"></div><div class="sanctuary-copy reveal"><p class="eyebrow">YOUR INNER WORLD</p><h2>Время —<br><em>ваша вселенная.</em></h2><p>Обволакивающая панорама. Мягкая опора.<br>Свет, который становится частью тишины.</p></div><div class="material-labels"><span>PEARL TITANIUM</span><span>INTELLIGENT GLASS</span><span>TRANSLUCENT CERAMIC</span></div></section>
     <section class="residence section"><div class="residence-text reveal"><p class="eyebrow">A PLACE IN YOUR WORLD</p><h2>Необходимое<br><em>пространство<br>для себя.</em></h2><p>Объект, который не заполняет дом.<br>Он придаёт ему новое измерение.</p><p class="residence-detail">Частная резиденция. Личная галерея.<br>Место, где можно принадлежать себе.</p></div><img class="reveal" src="assets/residence.png" alt="AEON SPHERE в частной приморской резиденции со светлым камнем и панорамным остеклением" loading="lazy" width="1672" height="941"></section>
     <section class="invitation section"><div class="invitation-orbit" aria-hidden="true"></div><p class="eyebrow reveal">THE MOMENT IS YOURS</p><h2 class="reveal">А если внутри мгновения<br><em>помещается целая жизнь?</em></h2><button class="button light reveal" data-enter>Открыть личный мир <span class="tiny-orbit" aria-hidden="true"></span></button><p class="invitation-note">Почувствуйте визуальную атмосферу AEON.</p></section>
   </main>

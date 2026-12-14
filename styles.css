@@ -32,15 +32,17 @@
 }
 .hero h1 {
   margin: 21px 0 23px;
-  font: normal clamp(3.75rem, 6.35vw, 6.25rem)/1.02 var(--serif);
+  font: normal clamp(3.2rem, 5.2vw, 5.35rem)/1.04 var(--serif);
   letter-spacing: -.05em;
 }
 .hero h1 em {
+  display: block;
   color: #e4d4b8;
 }
 .hero-description {
-  max-width: 36ch;
+  max-width: 37ch;
   font-size: 1.125rem;
+  line-height: 1.6;
   color: #dddccf;
 }
 .hero-actions {
@@ -54,12 +56,60 @@
 .hero-enter:hover {
   background: #fff3da;
 }
+.hero-demo-note {
+  margin-top: 10px;
+  color: #d3c7b5;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
 .hero-scroll {
   position: absolute;
   z-index: 1;
   bottom: 30px;
   left: 5.5vw;
   color: #d0d0c4;
+}
+
+.capsule-use {
+  background: #1b1d18;
+}
+.capsule-use h2 {
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+}
+.capsule-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.8vw, 44px);
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.capsule-steps img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.capsule-steps li:first-child img {
+  object-position: 55% center;
+}
+.capsule-steps h3 {
+  margin-top: 17px;
+  color: #e4d4b8;
+  font: normal clamp(1.5rem, 2.4vw, 2.15rem)/1.15 var(--serif);
+}
+.capsule-steps p {
+  margin-top: 8px;
+  max-width: 34ch;
+  line-height: 1.6;
+  color: #c4c6b8;
+}
+.capsule-use-link {
+  display: inline-block;
+  margin-top: 34px;
+  padding: 0 0 5px;
+  border-bottom: 1px solid #d5bd8d99;
+  color: #e4d4b8;
 }
 
 /* Кадры входа, которые загружаются по нажатию на кнопку. */
@@ -200,10 +250,10 @@
   }
   .hero h1 {
     margin: 12px 0 9px;
-    font-size: clamp(2.35rem, 9.5vw, 4.25rem);
+    font-size: clamp(2.2rem, 9.15vw, 3.75rem);
   }
   .hero-description {
-    font-size: 1rem;
+    font-size: .9375rem;
     margin-inline: auto;
   }
   .hero-frame {
@@ -234,7 +284,18 @@
   .hero-scroll {
     position: static;
     grid-row: 4;
-    margin-top: 15px;
+    margin-top: 13px;
+  }
+  .capsule-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 29px;
+    margin-top: 26px;
+  }
+  .capsule-steps h3 {
+    margin-top: 12px;
+  }
+  .capsule-use-link {
+    margin-top: 25px;
   }
   .residence-text h2 {
     font-size: clamp(2.35rem, 11vw, 3rem);
@@ -271,6 +332,6 @@
 }
 @media (max-width: 700px) and (max-height: 740px) {
   .hero-frame {
-    max-width: 47svh;
+    max-width: 41svh;
   }
 }
