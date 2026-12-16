@@ -1,9 +1,50 @@
-const modes={
-  still:{image:'still-preview.webp',label:'STILL TIME',title:'Мир замирает. Вы — присутствуете.',copy:'Волна остаётся на пике, свет — на границе движения. Внимание раскрывает детали одного момента, создавая ощущение неподвижного времени.',alt:'Неподвижная волна внутри тёмной панорамной сферы',immersive:'Останьтесь<br><em>в этом мгновении.</em>',whisper:'Ничего не нужно успевать.'},
-  expansion:{image:'expansion.png',label:'TIME EXPANSION',title:'Один момент. Безграничный горизонт.',copy:'Знакомое пространство раскрывается в невозможную даль. Последовательность ощущений становится богаче, а мгновение кажется просторнее.',alt:'Вход в сферу открывает бескрайний океан и светлую планету',immersive:'Позвольте моменту<br><em>стать бескрайним.</em>',whisper:'Внутренний горизонт всегда дальше.'},
-  compression:{image:'compression.png',label:'TIME COMPRESSION',title:'Целая последовательность — в одном ощущении.',copy:'Рассвет, день и закат сходятся в единую панораму. Переживания складываются в цельный образ, создавая метафору сжатого времени.',alt:'Совмещённые фазы суток на морском горизонте',immersive:'Почувствуйте целое<br><em>в одном мгновении.</em>',whisper:'Между первым светом и последним лучом.'},
-  rewind:{image:'rewind.png',label:'TIME REWIND',title:'Некоторые места остаются внутри нас.',copy:'Свет в саду, знакомое движение воздуха, давно забытая деталь. Иммерсивная реконструкция возвращает эмоциональное ощущение воспоминания.',alt:'Сад с пустыми качелями в мягком летнем свете',immersive:'Вспомните свет.<br><em>Не дату.</em>',whisper:'То, что вы однажды почувствовали.'},
-  forward:{image:'forward.png',label:'TIME FORWARD',title:'Будущее может быть не единственным.',copy:'Один горизонт раскрывает несколько возможных миров. Это путешествие по смоделированным сценариям — пространство воображения и выбора.',alt:'Прибрежный город будущего среди садов и леса',immersive:'Представьте жизнь,<br><em>которую ещё не прожили.</em>',whisper:'Возможность начинается с воображения.'}
+const modes = {
+  still: {
+    image:'still-preview.webp', label:'STILL TIME', alt:'Застывшая волна',
+    title:'Как ощущается пауза?',
+    copy:'Выберите одну деталь неподвижной волны и побудьте с ней. Заметьте, что происходит с вниманием.',
+    stories:[
+      ['На гребне волны','Волна поднимается прямо перед вами. Вода замирает в воздухе.','В самой высокой точке видна одна капля. В ней отражается берег.','Переведите взгляд на всю волну. Как изменилось ощущение её высоты?'],
+      ['В тишине','Представьте гул прибоя. Вдруг он стихает, и вода останавливается.','В тишине вы слышите собственное дыхание. Побудьте здесь несколько секунд.','Представьте первый тихий всплеск у ваших ног. Что вы чувствуете?']
+    ]
+  },
+  expansion: {
+    image:'expansion.png', label:'TIME EXPANSION', alt:'Океан и светлая планета',
+    title:'Что можно заметить за один вдох?',
+    copy:'Растяните короткое мгновение в воображении. Проследите за светом или движением воды.',
+    stories:[
+      ['Первый луч','Над водой появляется полоска света. Представьте, что рассвет идёт в десять раз медленнее.','Луч медленно пересекает океан. Вы различаете каждую складку на воде.','Свет касается ваших век. Почувствуйте, как постепенно теплеет лицо.'],
+      ['Один шаг','Вы ступаете в воду. Мгновение растягивается, и ступня едва касается поверхности.','Прохлада медленно поднимается к щиколотке. Песок под ногой поддаётся.','От вашего шага расходятся круги. Провожайте взглядом самый дальний.']
+    ]
+  },
+  compression: {
+    image:'compression.png', label:'TIME COMPRESSION', alt:'Разные фазы дня над морем',
+    title:'Какой ритм дня вам подходит?',
+    copy:'Проживите целый день за три короткие сцены. Сравните, сколько сил у вас утром, днём и вечером.',
+    stories:[
+      ['День в пути','На рассвете вы садитесь на паром. На палубе пахнет солью и кофе.','Уже полдень. Вы сходите на незнакомом острове и ищете дорогу к маяку.','На закате вы наверху. Внизу загораются огни обратного парома.'],
+      ['День без планов','Утреннее солнце будит вас. На сегодня в календаре пусто.','К обеду вы всё ещё у воды. Телефон лежит в сумке. Чем хочется заняться?','Солнце садится. Вы вспоминаете этот день. Как вам было без расписания?']
+    ]
+  },
+  rewind: {
+    image:'rewind.png', label:'TIME REWIND', alt:'Качели в летнем саду',
+    title:'Куда хочется вернуться?',
+    copy:'Представьте знакомое место из прошлого. Выберите приятный эпизод и вспомните его в деталях.',
+    stories:[
+      ['Летний сад','Вы открываете знакомую калитку. Вспомните запах травы после дождя.','Под деревом всё те же качели. Вы садитесь и отталкиваетесь от земли.','Вы останавливаетесь и оглядываетесь. Какую деталь сада хочется запомнить?'],
+      ['Встреча у дома','Вспомните человека, с которым вам было легко. Вы видите его у ворот.','Вы идёте рядом по саду. Как звучит его голос?','Пора прощаться. Представьте, что успеваете сказать то, что для вас важно.']
+    ]
+  },
+  forward: {
+    image:'forward.png', label:'TIME FORWARD', alt:'Дом с террасой на побережье',
+    title:'Какую жизнь вы хотите примерить?',
+    copy:'Представьте обычный день через пять лет. Где вы просыпаетесь, чем занимаетесь и с кем проводите вечер?',
+    stories:[
+      ['Жизнь у моря','Вы просыпаетесь от шума волн. До первого рабочего звонка целый час. Вы идёте купаться.','Из окна виден пляж. Команда в другом часовом поясе только начала работу. Вас просят остаться на связи до позднего вечера.','Ноутбук закрыт. Вы выходите на пустую набережную и звоните друзьям в родной город. Хочется ли вам повторить такой день?'],
+      ['Своя студия','У вас в руках ключи от собственной студии. Сегодня команда впервые покажет заказчику ваш проект.','Заказчик просит всё переделать за неделю. Коллеги смотрят на вас. Какое решение вы примете?','Вы выключаете свет в студии. В витрине напротив видите первую работу вашей команды. Каково вам в роли руководителя?'],
+      ['Дом за городом','Вы завтракаете с близкими на веранде. За садом начинается лес. Сегодня нужно ехать в город.','Вы уже час в дороге. На телефоне напоминание о семейном ужине. Успеете ли вы вернуться?','Вы дома. Близкие накрывают стол, и вы приносите зелень из сада. Как вам такой ритм жизни?']
+    ]
+  }
 };
 let activeMode='still';
 const tabs=[...document.querySelectorAll('[data-mode]')];
@@ -17,7 +58,7 @@ function setMode(key,focus=false){
   if($('immersion').open)updateImmersion(key);
 }
 tabs.forEach((b,index)=>{b.addEventListener('click',()=>setMode(b.dataset.mode));b.addEventListener('keydown',e=>{let next=index;if(['ArrowDown','ArrowRight'].includes(e.key))next=(index+1)%tabs.length;else if(['ArrowUp','ArrowLeft'].includes(e.key))next=(index-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();setMode(tabs[next].dataset.mode,true)})});
-document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const open=button.dataset.view==='open';$('product-image').src='assets/sphere-'+(open?'open':'closed')+'.png';$('product-image').alt=open?'Раскрытая AEON SPHERE с человеком у входа':'Закрытая форма AEON SPHERE';$('product-caption').textContent=open?'ПЕРСОНАЛЬНАЯ АРХИТЕКТУРА · РИТУАЛ ВХОДА':'ЖЕМЧУЖНЫЙ ТИТАН · ОПТИЧЕСКИЙ ГОРИЗОНТ';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===button))}));
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const open=button.dataset.view==='open';$('product-image').src='assets/luna-'+(open?'open':'closed')+'.webp';$('product-image').alt=open?'Открытая капсула с креслом и панорамным экраном':'Закрытая форма AEON SPHERE';$('product-caption').textContent=open?'ПАНОРАМНЫЙ ЭКРАН':'ДЫМЧАТОЕ СТЕКЛО';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===button))}));
 const dialog = $('immersion');
 const closeImmersion = $('close-immersion');
 const immersiveImage = $('immersive-image');
@@ -35,8 +76,7 @@ function updateImmersion(key) {
   immersiveImage.src = 'assets/' + mode.image;
   immersiveImage.alt = mode.alt;
   $('immersion-mode').textContent = mode.label;
-  $('immersion-title').innerHTML = mode.immersive;
-  $('immersion-description').textContent = mode.whisper;
+  showChoices(mode);
   document.querySelectorAll('[data-immersive-mode]').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.immersiveMode === key);
   });
@@ -56,11 +96,9 @@ async function playEntrance() {
   const closed = $('entrance-closed');
   const open = $('entrance-open');
   const interior = $('entrance-interior');
-  closed.src = window.matchMedia('(max-width: 700px)').matches
-    ? 'assets/sphere-closed-mobile.webp'
-    : 'assets/sphere-closed-hero.webp';
-  open.src = 'assets/sphere-entrance-open.webp';
-  interior.src = 'assets/sphere-entrance-interior.webp';
+  closed.src = 'assets/luna-closed.webp';
+  open.src = 'assets/luna-open.webp';
+  interior.src = 'assets/luna-inside.webp';
   immersionContent.inert = true;
   entrance.hidden = false;
 
@@ -82,7 +120,7 @@ async function playEntrance() {
 function openImmersion(button, playIntro = false) {
   if (dialog.open) return;
   previousFocus = button;
-  if (playIntro) setMode('still');
+  if (playIntro) setMode('forward');
   updateImmersion(activeMode);
   dialog.showModal();
   immersionInner.scrollTop = 0;
@@ -112,3 +150,232 @@ dialog.addEventListener('close', () => {
 document.querySelectorAll('[data-immersive-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.immersiveMode)));
 $('depth').addEventListener('input',e=>{const value=Number(e.target.value);immersionInner.style.setProperty('--depth',value/100);$('depth-value').textContent=value+'%'});
 if('IntersectionObserver' in window&&!reducedMotion.matches){document.documentElement.classList.add('js-motion');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+
+const metrics = ['Стресс', 'Энергия', 'Внимание', 'Радость', 'Интерес', 'Уверенность'];
+const requiredCount = 3;
+
+function describeChanges(entries) {
+  const first = entries[0].scores;
+  const last = entries.at(-1).scores;
+  const changes = metrics.flatMap((metric, i) => {
+    if (first[i] == null || last[i] == null || first[i] === last[i]) return [];
+    return [{metric, start:first[i], end:last[i], delta:Math.abs(last[i]-first[i])}];
+  });
+  if (!changes.length) return 'В первой и последней сценах сопоставимые оценки совпали. Посмотрите, что менялось в середине.';
+  const biggest = Math.max(...changes.map(change => change.delta));
+  const summary = changes.filter(change => change.delta === biggest)
+    .map(({metric,start,end}) => metric.toLowerCase() + ' с ' + start + ' до ' + end).join(', ');
+  return 'Самые заметные изменения от первой сцены к последней — ' + summary + '.';
+}
+const session = $('session');
+
+function showStep(title, description) {
+  $('immersion-title').textContent = title;
+  $('immersion-description').textContent = description;
+  session.replaceChildren();
+  session.classList.remove("auto-scene");
+  immersionInner.scrollTop = 0;
+  if (dialog.open) $('immersion-title').focus({preventScroll:true});
+}
+
+function addAction(label, action, style='story') {
+  const button = document.createElement('button');
+  button.className = style;
+  button.textContent = label;
+  button.onclick = action;
+  session.append(button);
+}
+
+// Fictional examples authored per story. No sensor input or inference from heart rate.
+// Each row holds bpm, RMSSD (ms), breaths/min, then the six ratings in metrics order.
+const samples = {
+  still: [
+    [[76,38,16,3,3,3,3,4,3],[70,48,14,2,3,5,4,5,4],[65,56,12,1,4,4,4,4,4]],
+    [[73,43,15,3,3,3,3,3,3],[64,58,12,1,3,4,4,4,4],[68,50,13,2,4,4,4,5,4]]
+  ],
+  expansion: [
+    [[70,44,15,2,3,3,3,3,4],[68,52,14,2,4,4,4,4,4],[64,57,12,1,4,5,5,4,4]],
+    [[78,35,17,3,4,4,3,4,3],[74,42,16,2,4,5,4,5,4],[67,54,13,1,4,4,4,4,5]]
+  ],
+  compression: [
+    [[76,41,16,2,5,4,4,5,4],[87,32,19,4,4,5,4,5,3],[72,45,14,2,3,4,5,4,5]],
+    [[68,52,14,2,3,3,3,3,3],[65,57,12,1,4,4,5,4,4],[70,49,14,2,4,3,4,4,4]]
+  ],
+  rewind: [
+    [[72,44,15,2,3,3,4,4,3],[79,39,16,2,5,5,5,5,4],[69,51,13,1,4,4,4,4,4]],
+    [[80,36,17,3,4,4,4,5,3],[71,46,15,2,4,5,5,4,4],[75,41,16,3,3,4,3,4,5]]
+  ],
+  forward: [
+    [[68,54,13,1,5,4,5,5,4],[86,31,19,4,3,5,2,3,3],[72,47,15,2,3,3,4,4,4]],
+    [[82,38,17,3,5,5,4,5,4],[94,26,21,5,4,5,2,4,3],[74,45,15,2,3,4,5,5,5]],
+    [[66,56,12,1,4,4,5,4,4],[85,32,18,4,3,4,2,2,3],[69,52,14,1,4,4,5,4,5]]
+  ]
+};
+const vitals = [
+  ['Пульс','уд/мин'],
+  ['ВСР','мс'],
+  ['Дыхание','вдохов/мин']
+];
+const demoLabel = 'Демо · Вымышленные данные';
+const legend = 'ВСР — вариабельность сердечного ритма (RMSSD). Ощущения показаны по шкале от 1 до 5.';
+
+function showSample(row) {
+  const panel = document.createElement('section');
+  panel.className = 'readings';
+  panel.innerHTML = `
+    <p class="sample-label">${demoLabel}</p>
+    <div class="vitals">${vitals.map(([label,unit], i) => `
+      <div>${label}<strong>${row[i]}</strong><small>${unit}</small></div>`).join('')}
+    </div>
+    <div class="feelings">${metrics.map((metric, i) => `
+      <div>${metric}<b>${row[i+3]}/5</b>
+      <span style="--level:${row[i+3]*20}%"></span></div>`).join('')}
+    </div>
+    <p class="scale-note">${legend}</p>`;
+  session.append(panel);
+}
+
+function showSampleReport(entries) {
+  const peak = entries.reduce((a,b) => a.values[0] > b.values[0] ? a : b);
+  showStep('Итог сеанса', `В этом примере самый высокий пульс в сцене «${peak.stage}» — ${peak.values[0]} уд/мин. Сравните его с остальными показателями.`);
+  const table = document.createElement('table');
+  table.className = 'sample-report';
+  table.innerHTML = `<caption class="sample-label">${demoLabel}</caption>
+    <thead><tr><th>Показатель</th>${entries.map(e => `<th>${e.stage}</th>`).join('')}</tr></thead>`;
+  const body = table.createTBody();
+  const labels = [...vitals.map(([label,unit]) => label + ' <small>' + unit + '</small>'), ...metrics];
+  labels.forEach((label,i) => {
+    body.insertRow().innerHTML = `<th scope="row">${label}</th>` + entries.map(({values}) =>
+      `<td data-score="${i < 3 ? '' : values[i]}">${values[i]}</td>`).join('');
+  });
+  const note = document.createElement('p');
+  note.className = 'scale-note';
+  note.textContent = legend + ' Все значения заданы сценарием. Датчики не использовались.';
+  session.append(table, note);
+}
+
+function showChoices(mode) {
+  showStep(mode.title, mode.copy);
+  const picker = document.createElement('div');
+  picker.className = 'source-picker';
+  picker.innerHTML = `<div role="group" aria-label="Источник показателей">
+    <button aria-pressed="true">Автодемо</button>
+    <button aria-pressed="false">Самооценка</button>
+    </div><p aria-live="polite"></p>`;
+  const buttons = picker.querySelectorAll('button');
+  let automatic = true;
+  function select(index) {
+    automatic = index === 0;
+    buttons.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    picker.querySelector('p').textContent = automatic
+      ? '9 показателей заполняются автоматически. Данные вымышлены, датчики не подключены.'
+      : 'Оцените свои ощущения вручную. Пульс, ВСР и дыхание в этом режиме не измеряются.';
+  }
+  buttons.forEach((button,i) => button.onclick = () => select(i));
+  select(0);
+  session.append(picker);
+  mode.stories.forEach(([name, ...scenes], index) => {
+    addAction(name, () => playStory(name, scenes, index, automatic));
+  });
+}
+
+function playStory(name, scenes, storyIndex, automatic) {
+  const futureViews = [
+    ['forward', 'luna-inside', 'compression'],
+    ['luna-inside', 'forward', 'luna-inside'],
+    ['rewind', 'forward', 'rewind']
+  ];
+  const entries = [];
+  let expanded = false;
+  function nextScene(index = 0) {
+    if (activeMode === 'forward') {
+      const view = futureViews[storyIndex][index];
+      immersiveImage.src = 'assets/' + view + (view === 'luna-inside' ? '.webp' : '.png');
+      immersiveImage.alt = modes[view]?.alt ?? 'Кресло и панорамный экран';
+    }
+    const stage = activeMode === 'forward' || activeMode === 'compression'
+      ? ['Утро','День','Вечер'][index] : 'Сцена ' + (index + 1);
+    $('immersion-mode').textContent = name + ' · ' + (index + 1) + ' / ' + scenes.length;
+    showStep(stage, scenes[index]);
+    if (automatic) {
+      session.classList.add('auto-scene');
+      const values = samples[activeMode][storyIndex][index];
+      entries[index] = {stage, values};
+      showSample(values);
+      const last = index === scenes.length - 1;
+      addAction(last ? 'Сравнить три сцены' : 'Следующая сцена →', () => {
+        if (!last) return nextScene(index + 1);
+        $('immersion-mode').textContent = name + ' · Автодемо';
+        showSampleReport(entries);
+        addAction('Выбрать другую историю', () => updateImmersion(activeMode), 'button light');
+        addAction('Повторить сеанс', () => nextScene(), 'text-action');
+      }, 'button light');
+      addAction(index ? '← Назад' : '← К историям', () => {
+        if (index) nextScene(index - 1);
+        else updateImmersion(activeMode);
+      }, 'text-action');
+      return;
+    }
+    const form = document.createElement('form');
+    form.innerHTML = '<p>Оцените свои ощущения от 1 (слабо) до 5 (сильно).</p>';
+    const extra = document.createElement('details');
+    extra.innerHTML = '<summary>Ещё 3 показателя · по желанию</summary>';
+    extra.open = expanded || !!entries[index]?.scores.slice(requiredCount).some(Boolean);
+    metrics.forEach((metric, i) => {
+      const row = document.createElement('div');
+      row.setAttribute('role','radiogroup');
+      row.setAttribute('aria-label',metric);
+      row.innerHTML = '<span>' + metric + '</span>';
+      for (let score = 1; score <= 5; score++) {
+        row.insertAdjacentHTML('beforeend', `<label><input ${i < requiredCount ? "required" : ""} ${entries[index]?.scores[i] === score ? "checked" : ""} type="radio" name="m${i}" value="${score}"><span>${score}</span></label>`);
+      }
+      (i < requiredCount ? form : extra).append(row);
+    });
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.className = 'text-action';
+    clear.textContent = 'Сбросить дополнительные оценки';
+    clear.onclick = () => extra.querySelectorAll('input').forEach(input => input.checked = false);
+    extra.append(clear);
+    form.append(extra);
+    const submit = document.createElement('button');
+    submit.className = 'button light';
+    submit.textContent = index === scenes.length - 1 ? 'Посмотреть итог' : 'Записать и продолжить';
+    form.append(submit);
+    function remember() {
+      expanded = extra.open;
+      const data = new FormData(form);
+      entries[index] = {stage, scores: metrics.map((_, i) => Number(data.get('m'+i)) || null)};
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      remember();
+      if (index + 1 < scenes.length) return nextScene(index + 1);
+      $('immersion-mode').textContent = name + ' · Итог сеанса';
+      showStep('Ваши оценки', describeChanges(entries));
+      const table = document.createElement('table');
+      table.innerHTML = '<thead><tr><th>Показатель</th>' + entries.map(e => `<th>${e.stage}</th>`).join('') + '</tr></thead>';
+      const body = table.createTBody();
+      metrics.forEach((metric, i) => {
+        if (entries.every(e => e.scores[i] == null)) return;
+        body.insertRow().innerHTML = `<th scope="row">${metric}</th>` + entries.map(e => `<td data-score="${e.scores[i] ?? ''}">${e.scores[i] ?? '—'}</td>`).join('');
+      });
+      const note = document.createElement('p');
+      note.className = 'scale-note';
+      note.textContent = 'Шкала от 1 до 5. Прочерк означает, что оценка пропущена.';
+      session.append(table, note);
+      addAction('Выбрать другую историю', () => updateImmersion(activeMode), 'button light');
+      addAction('Изменить оценки', () => nextScene(), 'text-action');
+    };
+    session.append(form);
+    addAction(index ? '← К предыдущей сцене' : '← К выбору истории', () => {
+      if (!index) return updateImmersion(activeMode);
+      remember();
+      nextScene(index - 1);
+    }, 'text-action');
+  }
+  nextScene();
+}
+
+dialog.addEventListener('close', () => session.replaceChildren());
+setMode(activeMode);
