@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#141513">
   <title>AEON SPHERE — Time Experience Technology</title>
   <meta name="description" content="AEON SPHERE — концепция иммерсивной капсулы для одного человека. Выберите один из пяти режимов и узнайте, как меняется ваше состояние от сцены к сцене.">
-  <link rel="stylesheet" href="styles.css?v=490663d89b68">
-  <script src="app.js?v=bd36b5cdd4f0" defer></script>
+  <link rel="stylesheet" href="styles.css?v=a8a618ca1c92">
+  <script src="app.js?v=fda9f2890f5a" defer></script>
 </head>
 <body>
   <a class="skip" href="#how-it-works">К содержанию</a>
@@ -50,7 +50,7 @@
           <p>Устройтесь в кресле. На панораме вокруг вас сменяются сцены. Представьте себя в каждой и прислушайтесь к ощущениям.</p>
         </li>
         <li class="reveal">
-          <img src="assets/forward.png" alt="Вид на прибрежный город будущего" width="1440" height="810" loading="lazy">
+          <div class="coastal-photo"><img src="assets/forward.png" alt="Дом на берегу моря на рассвете" width="1440" height="810" loading="lazy"></div>
           <h3>Сравните ощущения</h3>
           <p>Автодемо показывает, как могли бы меняться пульс, вариабельность сердечного ритма, частота дыхания и шесть оценок ощущений. Все данные в примере вымышлены.</p>
         </li>
@@ -80,7 +80,7 @@
       </div>
     </section>
     <section class="sanctuary"><img src="assets/luna-inside.webp" alt="Светлое кресло перед панорамой гор на закате" loading="lazy"><div class="sanctuary-shade"></div><div class="sanctuary-copy reveal"><p class="eyebrow">YOUR INNER WORLD</p><h2>Время —<br><em>ваша вселенная.</em></h2><p>Обволакивающая панорама. Мягкая опора.<br>Свет, который становится частью тишины.</p></div><div class="material-labels"><span>КРЕСЛО</span><span>ПАНОРАМА</span><span>МЯГКИЙ СВЕТ</span></div></section>
-    <section class="residence section"><div class="residence-text reveal"><p class="eyebrow">РЕЖИМ 05 · БУДУЩЕЕ</p><h2>Ваш день<br><em>через пять лет</em></h2><p>Дом у моря, своя студия или жизнь за городом? Представьте и то, ради чего вы бы переехали, и то, с чем пришлось бы мириться каждый день.</p><p class="residence-detail">В автодемо вы увидите пример отчёта. Чтобы сравнить собственные ощущения, выберите «Самооценка». По пульсу и дыханию нельзя достоверно определить, что вы чувствуете.</p></div><img class="reveal" src="assets/forward.png" alt="Дом у моря в сценарии будущего" loading="lazy"></section>
+    <section class="residence section"><div class="residence-text reveal"><p class="eyebrow">РЕЖИМ 05 · БУДУЩЕЕ</p><h2>Ваш день<br><em>через пять лет</em></h2><p>Дом у моря, своя студия или жизнь за городом? Представьте и то, ради чего вы бы переехали, и то, с чем пришлось бы мириться каждый день.</p><p class="residence-detail">В автодемо вы увидите пример отчёта. Чтобы сравнить собственные ощущения, выберите «Самооценка». По пульсу и дыханию нельзя достоверно определить, что вы чувствуете.</p></div><div class="coastal-photo reveal"><img src="assets/forward.png" alt="Ласточки над бухтой у дома на берегу моря" loading="lazy"></div></section>
     <section class="invitation section"><div class="invitation-orbit" aria-hidden="true"></div><p class="eyebrow reveal">THE MOMENT IS YOURS</p><h2 class="reveal">А если внутри мгновения<br><em>помещается целая жизнь?</em></h2><button class="button light reveal" data-enter>Выбрать сценарий <span class="tiny-orbit" aria-hidden="true"></span></button><p class="invitation-note">Три сцены и личный итог сеанса.</p></section>
   </main>
   <footer class="footer"><div class="footer-top"><a class="wordmark" href="#">AEON</a><p>TIME EXPERIENCE TECHNOLOGY<br>Don't just live longer. Live more within every moment.</p><a href="#vision">Философия AEON</a></div><div class="footer-bottom"><span>AEON · КОНЦЕПЦИЯ 2035–2050</span></div></footer>
@@ -119,5 +119,7 @@
       <button type="button" class="entrance-skip" id="skip-entrance">К выбору сценария</button>
     </div>
   </dialog>
+  <audio id="coast" src="assets/coast.mp3" preload="none" loop></audio>
+  <audio id="evening" src="assets/evening.mp3" preload="none" loop></audio>
 </body>
 </html>

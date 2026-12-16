@@ -53,6 +53,7 @@ function setMode(key,focus=false){
   if(!modes[key])return;activeMode=key;const m=modes[key];
   tabs.forEach(b=>{const selected=b.dataset.mode===key;b.setAttribute('aria-selected',selected);b.tabIndex=selected?0:-1;if(selected&&focus)b.focus()});
   $('mode-panel').setAttribute('aria-labelledby','tab-'+key);
+  setAmbience('panel', key === 'forward' ? 'coast' : '');
   $('mode-image').src='assets/'+m.image;$('mode-image').alt=m.alt;
   $('mode-indicator').textContent=m.label;$('mode-title').textContent=m.title;$('mode-copy').textContent=m.copy;
   if($('immersion').open)updateImmersion(key);
@@ -146,6 +147,7 @@ let entranceTimer;
 
 function updateImmersion(key) {
   const mode = modes[key];
+  setAmbience('inside', key === 'forward' ? 'coast' : '');
   immersiveImage.src = 'assets/' + mode.image;
   immersiveImage.alt = mode.alt;
   $('immersion-mode').textContent = mode.label;
@@ -195,7 +197,9 @@ function openImmersion(button, playIntro = false) {
   previousFocus = button;
   if (playIntro) setMode('forward');
   updateImmersion(activeMode);
+  stopSound();
   dialog.showModal();
+  refreshScenes();
   immersionInner.scrollTop = 0;
   document.body.classList.add('dialog-open');
   if (playIntro && !reducedMotion.matches) void playEntrance();
@@ -216,6 +220,7 @@ reducedMotion.addEventListener('change', event => {
 });
 closeImmersion.addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
+  stopSound();
   finishEntrance();
   document.body.classList.remove('dialog-open');
   previousFocus?.focus();
@@ -364,6 +369,7 @@ function playStory(name, scenes, storyIndex, automatic) {
   function nextScene(index = 0) {
     if (activeMode === 'forward') {
       const view = futureViews[storyIndex][index];
+      setAmbience('inside', view === 'forward' ? 'coast' : view === 'luna-inside' ? 'evening' : '');
       immersiveImage.src = 'assets/' + view + (view === 'luna-inside' ? '.webp' : '.png');
       immersiveImage.alt = modes[view]?.alt ?? 'Кресло и панорамный экран';
     }
@@ -455,4 +461,157 @@ function playStory(name, scenes, storyIndex, automatic) {
 }
 
 dialog.addEventListener('close', () => session.replaceChildren());
+
+// A small flock crosses the sunlit gap between the olive tree and the roof.
+function drawFlock(canvas, seconds) {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const ratio = Math.min(devicePixelRatio, 2);
+  if (!w || !h) return;
+  if (canvas.width !== Math.round(w*ratio) || canvas.height !== Math.round(h*ratio)) {
+    canvas.width = Math.round(w*ratio);
+    canvas.height = Math.round(h*ratio);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,w,h);
+  const birds = [[0,0,1],[.85,-.055,.79],[1.45,.025,.66],[2.12,-.023,.58]];
+  birds.forEach(([lag,offset,size],i) => {
+    const time = seconds + 4.1 - lag;
+    const pass = Math.floor(time/8);
+    const u = time/8 - pass;
+    const x = pass%2 ? .77-u*.83 : u*.83-.06;
+    const y = .50 - x*.59 + offset + .026*Math.sin(time*1.9+i);
+    const beat = time*(21+i*1.4);
+    const flutter = Math.min(1,Math.max(0,1.2+1.6*Math.sin(time*3+i)));
+    const scale = Math.max(12,Math.min(w*.032,32))*size;
+    ctx.save();
+    ctx.translate(x*w,y*h);
+    ctx.scale(pass%2 ? -scale : scale,scale);
+    ctx.rotate((pass%2 ? .18 : -.18)+.12*Math.cos(time*1.9+i));
+    ctx.fillStyle = '#302822';
+    ctx.globalAlpha = (.68 + .27*size) * Math.max(0,Math.min(1,(.74-x)*10));
+    for (const side of [-1,1]) {
+      const lift = -.32 + flutter*(.28+.5*Math.sin(beat+side*.22));
+      const tip = lift + .16*Math.sin(beat-.8)*flutter;
+      ctx.beginPath();
+      ctx.moveTo(.12,0);
+      ctx.quadraticCurveTo(.04+side*.22,lift*.8,side*.37-.17,tip);
+      ctx.quadraticCurveTo(side*.19-.05,lift*.22,-.1,.07);
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(.33,0);
+    ctx.quadraticCurveTo(.17,-.14,-.17,0);
+    ctx.lineTo(-.45,-.08);
+    ctx.lineTo(-.27,.045);
+    ctx.lineTo(-.46,.17);
+    ctx.lineTo(-.14,.085);
+    ctx.quadraticCurveTo(.17,.13,.33,0);
+    ctx.fill();
+    ctx.restore();
+  });
+}
+
+let playing = null;
+let fade;
+function stopSound(immediate = false) {
+  if (!playing) return;
+  const {audio, button} = playing;
+  playing = null;
+  button.setAttribute('aria-pressed','false');
+  clearInterval(fade);
+  function finish() {
+    clearInterval(fade);
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  if (immediate) return finish();
+  fade = setInterval(() => {
+    if (audio.volume <= .12) finish();
+    else audio.volume -= .12;
+  }, 35);
+}
+
+async function toggleSound(scene) {
+  const same = playing === scene;
+  stopSound();
+  if (same) return;
+  clearInterval(fade);
+  for (const id of ['coast','evening']) $(id).pause();
+  const audio = $(scene.track);
+  audio.volume = 1;
+  scene.audio = audio;
+  playing = scene;
+  scene.button.setAttribute('aria-pressed','true');
+  try {
+    await audio.play();
+  } catch (error) {
+    if (playing !== scene || error.name === 'AbortError') return;
+    stopSound(true);
+    scene.button.textContent = 'Повторить запуск звука';
+  }
+}
+
+const soundScenes = {};
+function setAmbience(name, track) {
+  const scene = soundScenes[name];
+  if (scene.track === track) return;
+  if (playing === scene) stopSound();
+  scene.track = track;
+  scene.host.dataset.ambience = track;
+  scene.button.hidden = !track;
+  scene.button.textContent = track === 'coast' ? 'Пение птиц' : 'Тихая мелодия';
+  scene.canvas.hidden = track !== 'coast';
+  scene.refresh();
+}
+
+function addAmbience(name, host, track, controls = host) {
+  const button = document.createElement('button');
+  button.className = 'sound-toggle';
+  button.type = 'button';
+  button.setAttribute('aria-pressed','false');
+  if (name === 'inside') controls.insertBefore(button,closeImmersion);
+  else controls.append(button);
+  const canvas = document.createElement('canvas');
+  canvas.className = 'flock';
+  canvas.setAttribute('aria-hidden','true');
+  host.append(canvas);
+  let frame, visible = false, started;
+  function paint(now) {
+    if (started == null) started = now;
+    drawFlock(canvas, reducedMotion.matches ? 0 : (now-started)/1000);
+    if (!reducedMotion.matches) frame = requestAnimationFrame(paint);
+  }
+  function refresh() {
+    cancelAnimationFrame(frame);
+    started = null;
+    if (visible && !document.hidden && !canvas.hidden && (name === 'inside') === dialog.open) {
+      frame = requestAnimationFrame(paint);
+    }
+  }
+  const scene = {button,canvas,host,refresh};
+  soundScenes[name] = scene;
+  button.onclick = () => toggleSound(scene);
+  setAmbience(name,track);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible && playing === scene) stopSound();
+    refresh();
+  }).observe(host);
+  new ResizeObserver(refresh).observe(host);
+  reducedMotion.addEventListener('change',refresh);
+}
+addAmbience('card', document.querySelector('.capsule-steps .coastal-photo'),'coast');
+addAmbience('home', document.querySelector('.residence .coastal-photo'),'coast');
+addAmbience('panel', document.querySelector('.mode-image-wrap'),'');
+addAmbience('sunset', document.querySelector('.sanctuary'),'evening',document.querySelector('.sanctuary-copy'));
+addAmbience('inside', immersionInner,'',document.querySelector('.immersion-top'));
+function refreshScenes() {
+  Object.values(soundScenes).forEach(scene => scene.refresh());
+}
+dialog.addEventListener('close', refreshScenes);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopSound(true);
+  refreshScenes();
+});
 setMode(activeMode);
