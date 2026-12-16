@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141513">
   <title>AEON SPHERE — Time Experience Technology</title>
-  <meta name="description" content="AEON SPHERE — концепция иммерсивной капсулы для одного человека. Зайдите внутрь, сядьте и выберите один из пяти сценариев для панорамы вокруг вас.">
-  <link rel="preload" as="image" href="assets/sphere-entrance-open.webp" media="(min-width: 701px)">
-  <link rel="preload" as="image" href="assets/sphere-open-mobile.webp" media="(max-width: 700px)">
+  <meta name="description" content="AEON SPHERE — концепция иммерсивной капсулы для одного человека. Выберите один из пяти режимов и узнайте, как меняется ваше состояние от сцены к сцене.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -21,70 +19,69 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-frame">
         <picture>
-          <source media="(max-width: 700px)" srcset="assets/sphere-open-mobile.webp" width="880" height="820">
-          <img class="hero-image" id="hero-image" src="assets/sphere-entrance-open.webp" alt="Человек у открытого входа в сферическую капсулу AEON" width="1440" height="810" fetchpriority="high">
+          <img class="hero-image" id="hero-image" src="assets/luna-open.webp" alt="Капсула AEON с жемчужным полумесяцем, открытым входом и креслом" width="1440" height="810" fetchpriority="high">
         </picture>
         <div class="hero-shade" aria-hidden="true"></div>
       </div>
       <div class="hero-content">
         <div class="hero-copy">
           <p class="eyebrow">AEON SPHERE</p>
-          <h1 id="hero-title">Персональная <em>иммерсивная капсула</em></h1>
-          <p class="hero-description">Кабина для одного человека. Внутри можно сесть и выбрать один из пяти сценариев для панорамы вокруг вас.</p>
+          <h1 id="hero-title">Иммерсивная <em>капсула</em></h1>
+          <p class="hero-description">Проживите день из возможного будущего в капсуле с панорамным экраном. Узнайте, в какие моменты вы чувствуете прилив сил, а когда растёт напряжение.</p>
         </div>
         <div class="hero-actions">
-          <button type="button" class="button light hero-enter" id="enter-sphere" aria-haspopup="dialog" aria-controls="immersion" aria-describedby="hero-demo-note">Войти в сферу <span class="tiny-orbit" aria-hidden="true"></span></button>
-          <p class="hero-demo-note" id="hero-demo-note">Интерактивная демонстрация концепции</p>
+          <button type="button" class="button light hero-enter" id="enter-sphere" aria-haspopup="dialog" aria-controls="immersion" aria-describedby="hero-demo-note">Примерить будущее <span class="tiny-orbit" aria-hidden="true"></span></button>
+          <p class="hero-demo-note" id="hero-demo-note">5 режимов · 11 историй · 9 показателей</p>
         </div>
       </div>
-      <a href="#how-it-works" class="hero-scroll scroll-link">Как устроена капсула <span class="scroll-line" aria-hidden="true"></span></a>
+      <a href="#how-it-works" class="hero-scroll scroll-link">Как проходит сеанс <span class="scroll-line" aria-hidden="true"></span></a>
     </section>
     <section class="capsule-use section" id="how-it-works" aria-labelledby="capsule-use-title">
       <h2 id="capsule-use-title" class="reveal">Как устроен сеанс</h2>
       <ol class="capsule-steps" role="list">
         <li class="reveal">
-          <img src="assets/sphere-entrance-open.webp" alt="Открытый проход в сферическую капсулу" width="1440" height="810" loading="lazy">
-          <h3>Войти</h3>
-          <p>Открытая створка ведёт в отдельное пространство для одного человека.</p>
+          <img src="assets/luna-open.webp" alt="Открытый проход в сферическую капсулу" width="1440" height="810" loading="lazy">
+          <h3>Выберите сценарий</h3>
+          <p>Зайдите в капсулу и выберите один из пяти режимов. В «Будущем» решите, какой день хотите прожить.</p>
         </li>
         <li class="reveal">
-          <img src="assets/sphere-entrance-interior.webp" alt="Встроенное мягкое сиденье внутри капсулы" width="1440" height="810" loading="lazy">
-          <h3>Сесть</h3>
-          <p>Устройтесь на мягком сиденье перед панорамой, которая огибает стены капсулы.</p>
+          <img src="assets/luna-inside.webp" alt="Встроенное мягкое сиденье внутри капсулы" width="1440" height="810" loading="lazy">
+          <h3>Проживите три сцены</h3>
+          <p>Устройтесь в кресле. На панораме вокруг вас сменяются сцены. Представьте себя в каждой и прислушайтесь к ощущениям.</p>
         </li>
         <li class="reveal">
-          <img src="assets/still-preview.webp" alt="Подсвеченная волна с неподвижными каплями воды" width="1440" height="810" loading="lazy">
-          <h3>Выбрать сценарий</h3>
-          <p>Например, в Still Time волна замирает на самом пике, а капли зависают в воздухе.</p>
+          <img src="assets/forward.png" alt="Вид на прибрежный город будущего" width="1440" height="810" loading="lazy">
+          <h3>Сравните ощущения</h3>
+          <p>Автодемо показывает, как могли бы меняться пульс, вариабельность сердечного ритма, частота дыхания и шесть оценок ощущений. Все данные в примере вымышлены.</p>
         </li>
       </ol>
-      <a class="capsule-use-link" href="#experiences">Посмотреть все пять сценариев</a>
+      <a class="capsule-use-link" href="#experiences">Посмотреть все пять режимов</a>
     </section>
     <section class="philosophy section" id="vision">
       <div class="section-label reveal">THE LAST LUXURY</div>
       <div class="philosophy-main"><h2 class="reveal">Всё можно обрести.<br><em>Кроме ещё одного<br>мгновения.</em></h2><div class="philosophy-copy reveal"><p>Мы измеряем жизнь годами.<br>Но помним её мгновениями.</p><p>AEON предлагает представить другую роскошь: возможность прожить знакомый момент глубже, открыть внутренний мир шире и изменить само ощущение времени.</p><p class="statement">Время — последняя форма роскоши.</p></div></div>
     </section>
     <section class="architecture section" id="sphere">
-      <div class="architecture-heading reveal"><div><p class="eyebrow">THE OBJECT</p><h2>Одна сфера.<br><em>Бесконечность внутри.</em></h2></div><p>Снаружи — тихое присутствие.<br>Внутри — ваш личный горизонт.</p></div>
-      <div class="product-view reveal"><img id="product-image" src="assets/sphere-closed.png" alt="Закрытая форма AEON SPHERE" loading="lazy" width="1672" height="941"><div class="view-switch" role="group" aria-label="Состояние сферы"><button aria-pressed="true" data-view="closed">Закрытая форма</button><button aria-pressed="false" data-view="open">Открытый вход</button></div><span class="product-caption" id="product-caption">ЖЕМЧУЖНЫЙ ТИТАН · ОПТИЧЕСКИЙ ГОРИЗОНТ</span></div>
-      <div class="architecture-notes"><p>Идеальная геометрия становится персональной архитектурой. Изгиб входа продолжает поверхность сферы; стеклянный пояс очерчивает её горизонт.</p><p>Свет мягко проявляется на границе материалов. Технология ощущается в пространстве — прежде, чем становится видимой.</p></div>
+      <div class="architecture-heading reveal"><div><p class="eyebrow">THE OBJECT</p><h2>Сфера в объятиях<br><em>полумесяца</em></h2></div><p>Откройте капсулу, чтобы увидеть кресло и панорамный экран.</p></div>
+      <div class="product-view reveal"><img id="product-image" src="assets/luna-closed.webp" alt="Закрытая форма AEON SPHERE" loading="lazy" width="1672" height="941"><div class="view-switch" role="group" aria-label="Состояние сферы"><button aria-pressed="true" data-view="closed">Закрытая форма</button><button aria-pressed="false" data-view="open">Открытый вход</button></div><span class="product-caption" id="product-caption">ДЫМЧАТОЕ СТЕКЛО</span></div>
+      <div class="architecture-notes"><p>Жемчужная оболочка огибает стеклянную сферу. Тёплая линия света очерчивает вход даже в полумраке.</p><p>Внутри одно кресло с опорой для ног. Изогнутый экран охватывает поле зрения от края до края.</p></div>
     </section>
     <section class="experiences section" id="experiences">
-      <div class="experiences-heading reveal"><p class="eyebrow">THE EXPERIENCE</p><h2>У каждого мгновения<br><em>есть другая глубина.</em></h2><p>Пять фантастических способов<br>почувствовать течение времени.</p></div>
+      <div class="experiences-heading reveal"><p class="eyebrow">THE EXPERIENCE</p><h2>Пять режимов<br><em>одной капсулы</em></h2><p>Выберите режим и откройте демо.<br>В каждом режиме несколько историй.</p></div>
       <div class="mode-layout">
         <div class="mode-list" role="tablist" aria-label="Режимы субъективного времени" aria-orientation="vertical">
-          <button role="tab" aria-selected="true" aria-controls="mode-panel" id="tab-still" data-mode="still" tabindex="0"><span>STILL TIME</span><small>Побыть в бесконечном сейчас</small></button>
-          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-expansion" data-mode="expansion" tabindex="-1"><span>TIME EXPANSION</span><small>Раздвинуть границы мгновения</small></button>
-          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-compression" data-mode="compression" tabindex="-1"><span>TIME COMPRESSION</span><small>Почувствовать целое в одном</small></button>
-          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-rewind" data-mode="rewind" tabindex="-1"><span>TIME REWIND</span><small>Прикоснуться к воспоминанию</small></button>
-          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-forward" data-mode="forward" tabindex="-1"><span>TIME FORWARD</span><small>Увидеть возможное</small></button>
+          <button role="tab" aria-selected="true" aria-controls="mode-panel" id="tab-still" data-mode="still" tabindex="0"><span>STILL TIME</span><small>Остановить мгновение</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-expansion" data-mode="expansion" tabindex="-1"><span>TIME EXPANSION</span><small>Замедлить время</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-compression" data-mode="compression" tabindex="-1"><span>TIME COMPRESSION</span><small>Прожить день за минуты</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-rewind" data-mode="rewind" tabindex="-1"><span>TIME REWIND</span><small>Вернуться в прошлое</small></button>
+          <button role="tab" aria-selected="false" aria-controls="mode-panel" id="tab-forward" data-mode="forward" tabindex="-1"><span>TIME FORWARD</span><small>Примерить будущее</small></button>
         </div>
-        <div class="mode-panel" id="mode-panel" role="tabpanel" aria-labelledby="tab-still" tabindex="0"><div class="mode-image-wrap"><img id="mode-image" src="assets/still-preview.webp" alt="Неподвижная волна на панорамной поверхности внутри сферы" loading="lazy"><div class="mode-image-shade"></div><span class="mode-indicator" id="mode-indicator">STILL TIME</span><button class="image-enter" data-enter aria-label="Открыть иммерсивный просмотр режима">Погрузиться <span class="tiny-orbit" aria-hidden="true"></span></button></div><div class="mode-description" aria-live="polite"><h3 id="mode-title">Мир замирает. Вы — присутствуете.</h3><p id="mode-copy">Волна остаётся на пике, свет — на границе движения. Внимание раскрывает детали одного момента, создавая ощущение неподвижного времени.</p></div></div>
+        <div class="mode-panel" id="mode-panel" role="tabpanel" aria-labelledby="tab-still" tabindex="0"><div class="mode-image-wrap"><img id="mode-image" src="assets/still-preview.webp" alt="Неподвижная волна на панорамной поверхности внутри сферы" loading="lazy"><div class="mode-image-shade"></div><span class="mode-indicator" id="mode-indicator">STILL TIME</span><button class="image-enter" data-enter aria-label="Начать демо выбранного режима">Начать демо <span class="tiny-orbit" aria-hidden="true"></span></button></div><div class="mode-description" aria-live="polite"><h3 id="mode-title">Как ощущается пауза?</h3><p id="mode-copy">Выберите одну деталь неподвижной волны и побудьте с ней. Заметьте, что происходит с вниманием.</p></div></div>
       </div>
     </section>
-    <section class="sanctuary"><img src="assets/interior.png" alt="Тёмное внутреннее пространство SPHERE со встроенным боковым сиденьем и мягким световым горизонтом" loading="lazy"><div class="sanctuary-shade"></div><div class="sanctuary-copy reveal"><p class="eyebrow">YOUR INNER WORLD</p><h2>Время —<br><em>ваша вселенная.</em></h2><p>Обволакивающая панорама. Мягкая опора.<br>Свет, который становится частью тишины.</p></div><div class="material-labels"><span>PEARL TITANIUM</span><span>INTELLIGENT GLASS</span><span>TRANSLUCENT CERAMIC</span></div></section>
-    <section class="residence section"><div class="residence-text reveal"><p class="eyebrow">A PLACE IN YOUR WORLD</p><h2>Необходимое<br><em>пространство<br>для себя.</em></h2><p>Объект, который не заполняет дом.<br>Он придаёт ему новое измерение.</p><p class="residence-detail">Частная резиденция. Личная галерея.<br>Место, где можно принадлежать себе.</p></div><img class="reveal" src="assets/residence.png" alt="AEON SPHERE в частной приморской резиденции со светлым камнем и панорамным остеклением" loading="lazy" width="1672" height="941"></section>
-    <section class="invitation section"><div class="invitation-orbit" aria-hidden="true"></div><p class="eyebrow reveal">THE MOMENT IS YOURS</p><h2 class="reveal">А если внутри мгновения<br><em>помещается целая жизнь?</em></h2><button class="button light reveal" data-enter>Открыть личный мир <span class="tiny-orbit" aria-hidden="true"></span></button><p class="invitation-note">Почувствуйте визуальную атмосферу AEON.</p></section>
+    <section class="sanctuary"><img src="assets/luna-inside.webp" alt="Светлое кресло перед панорамой гор на закате" loading="lazy"><div class="sanctuary-shade"></div><div class="sanctuary-copy reveal"><p class="eyebrow">YOUR INNER WORLD</p><h2>Время —<br><em>ваша вселенная.</em></h2><p>Обволакивающая панорама. Мягкая опора.<br>Свет, который становится частью тишины.</p></div><div class="material-labels"><span>КРЕСЛО</span><span>ПАНОРАМА</span><span>МЯГКИЙ СВЕТ</span></div></section>
+    <section class="residence section"><div class="residence-text reveal"><p class="eyebrow">РЕЖИМ 05 · БУДУЩЕЕ</p><h2>Ваш день<br><em>через пять лет</em></h2><p>Дом у моря, своя студия или жизнь за городом? Представьте и то, ради чего вы бы переехали, и то, с чем пришлось бы мириться каждый день.</p><p class="residence-detail">В автодемо вы увидите пример отчёта. Чтобы сравнить собственные ощущения, выберите «Самооценка». По пульсу и дыханию нельзя достоверно определить, что вы чувствуете.</p></div><img class="reveal" src="assets/forward.png" alt="Дом у моря в сценарии будущего" loading="lazy"></section>
+    <section class="invitation section"><div class="invitation-orbit" aria-hidden="true"></div><p class="eyebrow reveal">THE MOMENT IS YOURS</p><h2 class="reveal">А если внутри мгновения<br><em>помещается целая жизнь?</em></h2><button class="button light reveal" data-enter>Выбрать сценарий <span class="tiny-orbit" aria-hidden="true"></span></button><p class="invitation-note">Три сцены и личный итог сеанса.</p></section>
   </main>
   <footer class="footer"><div class="footer-top"><a class="wordmark" href="#">AEON</a><p>TIME EXPERIENCE TECHNOLOGY<br>Don't just live longer. Live more within every moment.</p><a href="#vision">Философия AEON</a></div><div class="footer-bottom"><span>AEON · КОНЦЕПЦИЯ 2035–2050</span></div></footer>
   <dialog id="immersion" aria-labelledby="immersion-title">
@@ -93,11 +90,22 @@
       <div class="immersion-shade" aria-hidden="true"></div>
       <div class="immersion-top"><span class="wordmark">AEON</span><button type="button" id="close-immersion" class="close-button">Закрыть <span aria-hidden="true">×</span></button></div>
       <div id="immersion-content">
-        <div class="immersion-center"><p class="eyebrow" id="immersion-mode">STILL TIME</p><h2 id="immersion-title">Останьтесь<br><em>в этом мгновении.</em></h2><p id="immersion-description">Ничего не нужно успевать.</p></div>
+        <div class="immersion-modes" role="group" aria-label="Выбрать режим">
+          <button data-immersive-mode="still">01 Пауза</button>
+          <button data-immersive-mode="expansion">02 Замедление</button>
+          <button data-immersive-mode="compression">03 Ускорение</button>
+          <button data-immersive-mode="rewind">04 Прошлое</button>
+          <button data-immersive-mode="forward">05 Будущее</button>
+        </div>
+        <div class="immersion-center">
+          <p class="eyebrow" id="immersion-mode"></p>
+          <h2 id="immersion-title" tabindex="-1"></h2>
+          <p id="immersion-description"></p>
+          <div id="session"></div>
+        </div>
         <div class="immersion-controls">
-          <div class="immersion-modes" role="group" aria-label="Выбрать атмосферу"><button data-immersive-mode="still" aria-pressed="true">Still</button><button data-immersive-mode="expansion" aria-pressed="false">Expansion</button><button data-immersive-mode="compression" aria-pressed="false">Compression</button><button data-immersive-mode="rewind" aria-pressed="false">Rewind</button><button data-immersive-mode="forward" aria-pressed="false">Forward</button></div>
-          <div class="depth-control"><label for="depth">Глубина атмосферы</label><input id="depth" type="range" min="0" max="100" value="50"><output for="depth" id="depth-value">50%</output></div>
-          <p>Визуальная интерпретация. Не нейросимуляция.</p>
+          <div class="depth-control"><label for="depth">Яркость панорамы</label><input id="depth" type="range" min="0" max="100" value="50"><output for="depth" id="depth-value">50%</output></div>
+          <p>Демо без датчиков. При смене истории или закрытии демо оценки удаляются.</p>
         </div>
       </div>
     </div>
@@ -108,7 +116,7 @@
         <img id="entrance-open" class="entrance-open" alt="">
         <img id="entrance-interior" class="entrance-interior" alt="">
       </div>
-      <button type="button" class="entrance-skip" id="skip-entrance">Сразу в Still Time</button>
+      <button type="button" class="entrance-skip" id="skip-entrance">К выбору сценария</button>
     </div>
   </dialog>
 </body>
