@@ -9,7 +9,7 @@ const modes = {
     ]
   },
   expansion: {
-    image:'expansion.png', label:'TIME EXPANSION', alt:'Океан и светлая планета',
+    image:'ocean-planet.webp', label:'TIME EXPANSION', alt:'Океан и светлая планета',
     title:'Что можно заметить за один вдох?',
     copy:'Растяните короткое мгновение в воображении. Проследите за светом или движением воды.',
     stories:[
@@ -58,7 +58,12 @@ function setMode(key,focus=false){
   if($('immersion').open)updateImmersion(key);
 }
 tabs.forEach((b,index)=>{b.addEventListener('click',()=>setMode(b.dataset.mode));b.addEventListener('keydown',e=>{let next=index;if(['ArrowDown','ArrowRight'].includes(e.key))next=(index+1)%tabs.length;else if(['ArrowUp','ArrowLeft'].includes(e.key))next=(index-1+tabs.length)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();setMode(tabs[next].dataset.mode,true)})});
-document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{const open=button.dataset.view==='open';$('product-image').src='assets/luna-'+(open?'open':'closed')+'.webp';$('product-image').alt=open?'Открытая капсула с креслом и панорамным экраном':'Закрытая форма AEON SPHERE';$('product-caption').textContent=open?'ПАНОРАМНЫЙ ЭКРАН':'ДЫМЧАТОЕ СТЕКЛО';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===button))}));
+const product = $('product-image');
+const capsuleViews = {
+  closed: {src: product.src, alt: product.alt, caption: $('product-caption').textContent},
+  open: {src: $('hero-image').src, alt: $('hero-image').alt, caption: 'ПАНОРАМНЫЙ ЭКРАН'}
+};
+const viewButtons = document.querySelectorAll('[data-view]');
 const dialog = $('immersion');
 const closeImmersion = $('close-immersion');
 const immersiveImage = $('immersive-image');
@@ -67,6 +72,74 @@ const immersionContent = $('immersion-content');
 const entrance = $('sphere-entrance');
 const skipEntrance = $('skip-entrance');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// The light follows the oval entrance in the original 1672 × 941 artwork.
+// Match the crop of each responsive image, including the tablet layout.
+function addContour(image) {
+  const layer = document.createElement('div');
+  layer.className = 'contour';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.innerHTML = `<svg viewBox="0 0 1672 941" fill="none">
+    <path pathLength="100" d="M1150 159 C1265 159 1350 326 1347 494
+      C1344 650 1262 800 1145 795 C1031 790 945 665 946 478
+      C947 306 1040 159 1150 159Z"/>
+  </svg>`;
+  image.after(layer);
+  const svg = layer.firstElementChild;
+  function fit() {
+    const style = getComputedStyle(image);
+    const [x,y] = style.objectPosition.split(' ').map(value => parseFloat(value)/100);
+    const w = image.clientWidth, h = image.clientHeight;
+    const scale = (style.objectFit === 'contain' ? Math.min : Math.max)(w/1672,h/941);
+    const width = 1672*scale, height = 941*scale;
+    Object.assign(layer.style, {left:image.offsetLeft+'px', top:image.offsetTop+'px',
+      width:w+'px', height:h+'px'});
+    Object.assign(svg.style, {width:width+'px', height:height+'px',
+      left:(w-width)*x+'px', top:(h-height)*y+'px'});
+  }
+  new ResizeObserver(fit).observe(image);
+  window.addEventListener('resize', fit);
+  function illuminate() {
+    if (reducedMotion.matches) return;
+    layer.classList.remove('lit');
+    void layer.offsetWidth;
+    layer.classList.add('lit');
+  }
+  const visible = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      visible.disconnect();
+      image.decode().then(illuminate).catch(() => {});
+    }
+  }, {threshold:0.35});
+  visible.observe(image);
+  return illuminate;
+}
+
+addContour($('hero-image'));
+const lightDoor = addContour(product);
+const glass = product.cloneNode(false);
+glass.removeAttribute('id');
+glass.alt = '';
+glass.className = 'glass-layer';
+glass.loading = 'eager';
+product.after(glass);
+const interiorView = glass.cloneNode(false);
+interiorView.src = capsuleViews.open.src;
+interiorView.className = 'open-layer';
+product.after(interiorView);
+
+// Keep both surfaces registered so a second click reverses the glass transition.
+function switchView(state) {
+  const view = capsuleViews[state];
+  if (product.src === view.src) return;
+  product.src = view.src;
+  product.alt = view.alt;
+  product.parentElement.classList.toggle('is-open', state === 'open');
+  lightDoor();
+  $('product-caption').textContent = view.caption;
+  viewButtons.forEach(item => item.setAttribute('aria-pressed', item.dataset.view === state));
+}
+viewButtons.forEach(button => button.addEventListener('click', () => switchView(button.dataset.view)));
+
 let previousFocus = null;
 let entranceRun = 0;
 let entranceTimer;
@@ -96,8 +169,8 @@ async function playEntrance() {
   const closed = $('entrance-closed');
   const open = $('entrance-open');
   const interior = $('entrance-interior');
-  closed.src = 'assets/luna-closed.webp';
-  open.src = 'assets/luna-open.webp';
+  closed.src = capsuleViews.closed.src;
+  open.src = capsuleViews.open.src;
   interior.src = 'assets/luna-inside.webp';
   immersionContent.inert = true;
   entrance.hidden = false;
@@ -172,6 +245,7 @@ const session = $('session');
 function showStep(title, description) {
   $('immersion-title').textContent = title;
   $('immersion-description').textContent = description;
+  immersiveImage.classList.remove("panorama-drift");
   session.replaceChildren();
   session.classList.remove("auto-scene");
   immersionInner.scrollTop = 0;
@@ -297,6 +371,9 @@ function playStory(name, scenes, storyIndex, automatic) {
       ? ['Утро','День','Вечер'][index] : 'Сцена ' + (index + 1);
     $('immersion-mode').textContent = name + ' · ' + (index + 1) + ' / ' + scenes.length;
     showStep(stage, scenes[index]);
+    immersiveImage.classList.remove('panorama-drift');
+    void immersiveImage.offsetWidth;
+    immersiveImage.classList.add('panorama-drift');
     if (automatic) {
       session.classList.add('auto-scene');
       const values = samples[activeMode][storyIndex][index];
